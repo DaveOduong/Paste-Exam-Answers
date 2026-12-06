@@ -364,48 +364,79 @@ button.action-btn.secondary:hover {
 }
 
 /* Edge-to-edge oversized responsive grid */
+/* 10 tiles per row: answers 1-10 on row 1, 11-20 on row 2, and so on */
 .matrix-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(clamp(145px, 16vw, 240px), 1fr));
-    gap: clamp(16px, 2vw, 28px);
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: clamp(6px, 0.7vw, 12px);
     width: 100%;
 }
 
 .tile {
     background: var(--card);
-    border: 3px solid var(--card-border);
-    border-radius: 22px;
+    border: 2px solid var(--card-border);
+    border-radius: 12px;
     aspect-ratio: 1 / 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 14px;
+    padding: 4px;
     text-align: center;
+    overflow: hidden;
     transition: all 0.2s ease;
 }
 
 .tile:hover {
     background: var(--card-hover);
     border-color: var(--accent);
-    transform: translateY(-5px);
+    transform: translateY(-3px);
 }
 
 .num {
     display: block;
-    font-size: clamp(1.2rem, 1.8vw, 1.85rem);
+    font-size: clamp(0.5rem, 0.8vw, 0.8rem);
     color: var(--sub-muted);
     font-weight: 900;
-    margin-bottom: 6px;
+    line-height: 1;
+    margin-bottom: 2px;
 }
 
 .ans {
     display: block;
-    font-size: clamp(3.2rem, 5.8vw, 5.8rem);
+    font-size: clamp(0.85rem, 1.9vw, 1.9rem);
     font-weight: 900;
     line-height: 1;
     color: var(--text);
     word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* Keep tens grouped when the screen gets too narrow for 10 across */
+@media (max-width: 900px) {
+    .matrix-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .ans {
+        font-size: clamp(1rem, 4vw, 1.8rem);
+    }
+    .num {
+        font-size: clamp(0.6rem, 1.6vw, 0.85rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .matrix-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+    }
+    .tile {
+        border-radius: 9px;
+        border-width: 2px;
+    }
+    .ans {
+        font-size: clamp(0.85rem, 4.4vw, 1.4rem);
+    }
 }
 
 h2 {
@@ -414,19 +445,19 @@ h2 {
     text-transform: uppercase;
     letter-spacing: 5px;
     margin-top: 0;
-    margin-bottom: clamp(22px, 2.8vw, 36px);
-    font-size: clamp(1.35rem, 2vw, 2rem);
+    margin-bottom: clamp(18px, 2.4vw, 30px);
+    font-size: clamp(1.1rem, 1.7vw, 1.7rem);
     font-weight: 900;
 }
 
 .text-responses ol {
-    padding-left: clamp(28px, 4vw, 48px);
+    padding-left: clamp(24px, 3.5vw, 42px);
     margin: 0;
-    font-size: clamp(1.4rem, 2vw, 2rem);
+    font-size: clamp(1rem, 1.5vw, 1.5rem);
 }
 
 .text-responses li {
-    margin-bottom: 32px;
+    margin-bottom: 26px;
     color: var(--body-text);
     line-height: 1.55;
     white-space: pre-line;
@@ -435,8 +466,8 @@ h2 {
 .text-responses strong {
     color: var(--text);
     display: block;
-    margin-bottom: 10px;
-    font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+    margin-bottom: 8px;
+    font-size: clamp(1.1rem, 1.7vw, 1.7rem);
 }
 </style>
 </head>
