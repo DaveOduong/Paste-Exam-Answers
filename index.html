@@ -40,8 +40,9 @@ body.theme-light {
 
 html, body {
     margin: 0;
-    padding: clamp(6px, 1vw, 14px);
+    padding: clamp(4px, 0.8vw, 10px);
     width: 100%;
+    height: 100%;
     min-height: 100vh;
     background: var(--bg);
     color: var(--text);
@@ -49,7 +50,7 @@ html, body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(6px, 1.2vh, 14px);
+    gap: clamp(4px, 0.8vh, 10px);
     transition: background 0.25s ease, color 0.25s ease;
 }
 
@@ -59,7 +60,9 @@ html, body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(6px, 1.2vh, 14px);
+    gap: clamp(4px, 0.8vh, 10px);
+    flex: 1;
+    min-height: 0;
 }
 
 .hidden {
@@ -78,7 +81,7 @@ html, body {
 
 .top-bar {
     position: sticky;
-    top: 4px;
+    top: 2px;
     z-index: 100;
     padding: 6px 10px;
     display: flex;
@@ -87,6 +90,7 @@ html, body {
     justify-content: space-between;
     gap: 8px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
 }
 
 .theme-bar {
@@ -189,23 +193,38 @@ button.action-btn.secondary:hover {
     opacity: 1;
 }
 
-.table-wrapper {
-    display: none;
-    padding: clamp(8px, 1.2vw, 16px);
+/* Make the answers view fill the screen */
+#answersView {
+    flex: 1;
+    min-height: 0;
 }
 
-/* 10 answers per column, flowing right. No horizontal scroll. */
+#answersView .table-wrapper {
+    flex: 1;
+    min-height: 0;
+    display: none;
+    flex-direction: column;
+    padding: clamp(4px, 0.8vw, 12px);
+}
+
+#answersView .table-wrapper[style*="display: block"] {
+    display: flex !important;
+}
+
+/* 10 answers per column, flowing right, stretching to fill available height */
 .matrix-grid {
+    flex: 1;
+    min-height: 0;
     display: grid;
     grid-template-rows: repeat(10, minmax(0, 1fr));
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-    gap: clamp(3px, 0.5vw, 8px);
+    gap: clamp(2px, 0.5vh, 10px);
     width: 100%;
-    overflow: visible;
+    overflow: hidden;
 }
 
-/* Number on TOP, answer below */
+/* Number on TOP, answer below — scaled with viewport height so it fills the screen */
 .tile {
     display: flex;
     flex-direction: column;
@@ -214,21 +233,23 @@ button.action-btn.secondary:hover {
     padding: 0;
     text-align: center;
     min-width: 0;
+    min-height: 0;
+    overflow: hidden;
 }
 
 .num {
-    font-size: clamp(0.7rem, 1.3vw, 1.35rem);
+    font-size: clamp(0.75rem, 2.2vh, 2rem);
     color: var(--sub-muted);
     font-weight: 900;
-    line-height: 1.1;
+    line-height: 1;
+    margin-bottom: clamp(1px, 0.3vh, 6px);
     letter-spacing: 0;
-    margin-bottom: 1px;
 }
 
 .ans {
-    font-size: clamp(1rem, 2vw, 2.2rem);
+    font-size: clamp(1.1rem, 5vh, 4.2rem);
     font-weight: 900;
-    line-height: 1.05;
+    line-height: 1;
     color: var(--text);
     word-break: break-word;
     overflow-wrap: anywhere;
@@ -244,26 +265,20 @@ button.action-btn.secondary:hover {
         font-size: 0.65rem;
         border-radius: 6px;
     }
-    .matrix-grid {
-        gap: 2px;
-    }
     .num {
-        font-size: clamp(0.6rem, 1.9vw, 1.05rem);
+        font-size: clamp(0.6rem, 2vh, 1.4rem);
     }
     .ans {
-        font-size: clamp(0.85rem, 2.6vw, 1.6rem);
+        font-size: clamp(0.9rem, 4.4vh, 3rem);
     }
 }
 
 @media (max-width: 480px) {
-    .matrix-grid {
-        gap: 1.5px;
-    }
     .num {
-        font-size: clamp(0.5rem, 2vw, 0.8rem);
+        font-size: clamp(0.5rem, 1.8vh, 1rem);
     }
     .ans {
-        font-size: clamp(0.7rem, 2.8vw, 1.15rem);
+        font-size: clamp(0.8rem, 3.8vh, 2.2rem);
     }
 }
 </style>
