@@ -21,7 +21,6 @@
     --body-text: #eeeeee;
 }
 
-/* Light Mode */
 body.theme-light {
     --bg: #f4f5f7;
     --panel: #ffffff;
@@ -37,7 +36,6 @@ body.theme-light {
     --body-text: #111111;
 }
 
-/* ROYGBIV Themes */
 body.theme-red {
     --bg: #140505;
     --panel: #1f0808;
@@ -149,7 +147,7 @@ body.theme-violet {
 
 html, body {
     margin: 0;
-    padding: clamp(14px, 2vw, 28px);
+    padding: clamp(10px, 1.5vw, 20px);
     width: 100%;
     min-height: 100vh;
     background: var(--bg);
@@ -158,7 +156,7 @@ html, body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(22px, 3vh, 36px);
+    gap: clamp(12px, 2vh, 22px);
     transition: background 0.25s ease, color 0.25s ease;
 }
 
@@ -168,7 +166,7 @@ html, body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(22px, 3vh, 36px);
+    gap: clamp(12px, 2vh, 22px);
 }
 
 .hidden {
@@ -180,50 +178,52 @@ html, body {
 .table-wrapper {
     width: 100%;
     background: var(--panel);
-    border-radius: 26px;
-    border: 3px solid var(--border);
-    padding: clamp(22px, 3vw, 40px);
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    padding: clamp(10px, 1.5vw, 18px);
 }
 
+/* Compact banner */
 .top-bar {
     position: sticky;
-    top: 12px;
+    top: 6px;
     z-index: 100;
-    padding: clamp(16px, 2vw, 24px) clamp(20px, 2.5vw, 34px);
+    padding: 8px 10px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    gap: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
 .scroll-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 6px;
     background: var(--card);
-    border: 3px solid var(--card-border);
-    border-radius: 16px;
-    padding: 10px 16px;
+    border: 2px solid var(--card-border);
+    border-radius: 10px;
+    padding: 4px 6px;
 }
 
 .scroll-controls label {
-    font-size: clamp(0.85rem, 1.1vw, 1.1rem);
-    letter-spacing: 1px;
+    font-size: 0.68rem;
+    letter-spacing: 0.5px;
     margin: 0;
     color: var(--text);
+    font-weight: 800;
 }
 
 .scroll-input {
-    width: 76px;
+    width: 44px;
     background: var(--panel);
-    border: 3px solid var(--card-border);
-    border-radius: 10px;
+    border: 2px solid var(--card-border);
+    border-radius: 7px;
     color: var(--text);
-    padding: 8px 8px;
-    font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+    padding: 3px 2px;
+    font-size: 0.75rem;
     font-weight: 900;
     text-align: center;
     outline: none;
@@ -234,35 +234,35 @@ html, body {
 }
 
 .scroll-status {
-    font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+    font-size: 0.7rem;
     font-weight: 800;
     color: var(--muted);
-    min-width: 165px;
+    min-width: 92px;
 }
 
 .theme-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 4px;
 }
 
 .theme-btn {
-    padding: 12px 18px;
-    font-size: clamp(0.95rem, 1.2vw, 1.2rem);
-    border-radius: 12px;
-    border: 3px solid var(--card-border);
+    padding: 5px 7px;
+    font-size: 0.65rem;
+    border-radius: 7px;
+    border: 2px solid var(--card-border);
     background: var(--card);
     color: var(--text);
     cursor: pointer;
     font-weight: 900;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.2px;
     text-transform: uppercase;
     transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
 .theme-btn:hover {
-    transform: translateY(-2px);
+    transform: translateY(-1px);
     border-color: var(--accent);
 }
 
@@ -274,42 +274,34 @@ html, body {
 
 .swatch {
     display: inline-block;
-    width: 13px;
-    height: 13px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    margin-right: 7px;
+    margin-right: 3px;
     vertical-align: middle;
 }
 
 .control-panel {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 14px;
 }
 
 .input-group {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-}
-
-label {
-    font-size: clamp(1.1rem, 1.5vw, 1.5rem);
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 2.5px;
-    font-weight: 900;
+    gap: 8px;
 }
 
 textarea {
     width: 100%;
     background: var(--card);
-    border: 3px solid var(--card-border);
-    border-radius: 18px;
+    border: 2px solid var(--card-border);
+    border-radius: 12px;
     color: var(--text);
-    padding: 20px;
+    padding: 12px;
     font-family: inherit;
-    font-size: clamp(1.2rem, 1.6vw, 1.6rem);
+    font-size: clamp(1rem, 1.4vw, 1.35rem);
     resize: vertical;
     min-height: 110px;
     outline: none;
@@ -322,7 +314,7 @@ textarea:focus {
 
 .btn-row {
     display: flex;
-    gap: 18px;
+    gap: 10px;
     justify-content: flex-end;
     flex-wrap: wrap;
 }
@@ -330,13 +322,13 @@ textarea:focus {
 button.action-btn {
     background: var(--accent);
     color: var(--accent-text);
-    border: 3px solid var(--accent);
-    border-radius: 14px;
-    padding: 14px 26px;
+    border: 2px solid var(--accent);
+    border-radius: 9px;
+    padding: 8px 14px;
     font-weight: 900;
-    font-size: clamp(1rem, 1.3vw, 1.3rem);
+    font-size: 0.8rem;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
+    letter-spacing: 0.8px;
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -348,7 +340,7 @@ button.action-btn:hover {
 button.action-btn.secondary {
     background: var(--card);
     color: var(--text);
-    border: 3px solid var(--card-border);
+    border: 2px solid var(--card-border);
 }
 
 button.action-btn.secondary:hover {
@@ -361,51 +353,50 @@ button.action-btn.secondary:hover {
     display: none;
 }
 
-/* Vertical columns: exactly 10 answers per column, new columns flow right */
+/* 10 answers per column, flowing right. No horizontal scroll: columns share width equally. */
 .matrix-grid {
     display: grid;
     grid-template-rows: repeat(10, minmax(0, auto));
     grid-auto-flow: column;
-    grid-auto-columns: minmax(90px, 1fr);
-    gap: clamp(6px, 0.7vw, 12px);
+    grid-auto-columns: minmax(0, 1fr);
+    gap: clamp(4px, 0.45vw, 8px);
     width: 100%;
-    overflow-x: auto;
-    padding-bottom: 4px;
+    overflow: visible;
 }
 
 .tile {
     background: var(--card);
     border: 2px solid var(--card-border);
-    border-radius: 10px;
+    border-radius: 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 8px 6px;
+    padding: 5px 3px;
     text-align: center;
-    min-height: 58px;
+    min-width: 0;
     transition: all 0.2s ease;
 }
 
 .tile:hover {
     background: var(--card-hover);
     border-color: var(--accent);
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 .num {
     display: block;
-    font-size: clamp(0.62rem, 0.9vw, 0.85rem);
+    font-size: clamp(0.48rem, 0.8vw, 0.72rem);
     color: var(--sub-muted);
     font-weight: 900;
     line-height: 1;
-    margin-bottom: 4px;
-    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+    letter-spacing: 0.2px;
 }
 
 .ans {
     display: block;
-    font-size: clamp(1rem, 2.1vw, 2rem);
+    font-size: clamp(0.7rem, 1.55vw, 1.55rem);
     font-weight: 900;
     line-height: 1.05;
     color: var(--text);
@@ -413,48 +404,62 @@ button.action-btn.secondary:hover {
     overflow-wrap: anywhere;
 }
 
-/* Small screens: narrower columns but still 10 per column */
 @media (max-width: 900px) {
-    .matrix-grid {
-        grid-auto-columns: minmax(72px, 1fr);
+    .top-bar {
+        padding: 6px 8px;
         gap: 5px;
     }
+    .scroll-controls {
+        gap: 4px;
+        padding: 3px 4px;
+    }
+    .scroll-controls label {
+        font-size: 0.58rem;
+    }
+    .scroll-input {
+        width: 38px;
+        font-size: 0.65rem;
+    }
+    .theme-btn {
+        padding: 4px 5px;
+        font-size: 0.56rem;
+        border-radius: 6px;
+    }
+    .swatch {
+        width: 6px;
+        height: 6px;
+        margin-right: 2px;
+    }
+    .matrix-grid {
+        gap: 4px;
+    }
     .tile {
-        min-height: 50px;
-        padding: 6px 4px;
+        padding: 4px 2px;
+        border-radius: 7px;
     }
     .ans {
-        font-size: clamp(0.9rem, 3.4vw, 1.6rem);
+        font-size: clamp(0.62rem, 2.3vw, 1.15rem);
     }
     .num {
-        font-size: clamp(0.55rem, 1.5vw, 0.8rem);
+        font-size: clamp(0.42rem, 1.2vw, 0.62rem);
     }
 }
 
 @media (max-width: 480px) {
     .matrix-grid {
-        grid-auto-columns: minmax(62px, 1fr);
-        gap: 4px;
+        gap: 3px;
     }
     .tile {
-        border-radius: 8px;
-        border-width: 2px;
-        min-height: 44px;
+        padding: 3px 1px;
+        border-radius: 6px;
+        border-width: 1.5px;
     }
     .ans {
-        font-size: clamp(0.82rem, 3.9vw, 1.3rem);
+        font-size: clamp(0.54rem, 2.6vw, 0.95rem);
     }
-}
-
-h2 {
-    text-align: center;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 5px;
-    margin-top: 0;
-    margin-bottom: clamp(18px, 2.4vw, 30px);
-    font-size: clamp(1.1rem, 1.7vw, 1.7rem);
-    font-weight: 900;
+    .num {
+        font-size: clamp(0.4rem, 1.4vw, 0.55rem);
+    }
 }
 </style>
 </head>
@@ -463,11 +468,8 @@ h2 {
 <!-- HOME VIEW (INPUT) -->
 <div id="homeView" class="view-section">
     <div class="control-panel">
-        <h2>Paste Exam Answers</h2>
-
         <div class="input-group">
-            <label for="inputA">Section A: Multiple Choice</label>
-            <textarea id="inputA" placeholder="Paste values (e.g., A B C D or 1.A 2.B)..."></textarea>
+            <textarea id="inputA" placeholder="Paste answers here (e.g. A B C D or 1.A 2.B)..."></textarea>
         </div>
 
         <div class="btn-row">
@@ -483,16 +485,16 @@ h2 {
         <button class="action-btn secondary" onclick="goHome()">&larr; Home</button>
 
         <div class="scroll-controls">
-            <label for="scrollRunSec" title="Seconds spent scrolling per cycle">Scroll (s):</label>
+            <label for="scrollRunSec">Scroll(s):</label>
             <input type="number" id="scrollRunSec" class="scroll-input" value="3" min="1" max="60" step="1">
             
-            <label for="scrollPauseSec" title="Seconds paused between scrolls">Pause (s):</label>
+            <label for="scrollPauseSec">Pause(s):</label>
             <input type="number" id="scrollPauseSec" class="scroll-input" value="5" min="1" max="120" step="1">
             
-            <label for="scrollSpeed" title="Scroll velocity">Speed:</label>
+            <label for="scrollSpeed">Speed:</label>
             <input type="number" id="scrollSpeed" class="scroll-input" value="2" min="1" max="15" step="1">
             
-            <button class="action-btn" id="scrollToggleBtn" onclick="toggleAutoScroll()">Start Loop</button>
+            <button class="action-btn" id="scrollToggleBtn" onclick="toggleAutoScroll()">Start</button>
             <span class="scroll-status" id="scrollStatus">Off</span>
         </div>
 
@@ -510,7 +512,6 @@ h2 {
     </div>
 
     <div class="table-wrapper" id="wrapA">
-        <h2>Section A: Multiple Choice</h2>
         <div class="matrix-grid" id="gridA"></div>
     </div>
 </div>
@@ -573,7 +574,7 @@ function stopAutoScroll(finalLabel = "Off") {
 
     const btn = document.getElementById("scrollToggleBtn");
     const status = document.getElementById("scrollStatus");
-    btn.textContent = "Start Loop";
+    btn.textContent = "Start";
     btn.classList.remove("secondary");
     status.textContent = finalLabel;
 }
@@ -677,7 +678,7 @@ function startAutoScroll() {
     autoScrollActive = true;
 
     const btn = document.getElementById("scrollToggleBtn");
-    btn.textContent = "Stop Loop";
+    btn.textContent = "Stop";
     btn.classList.add("secondary");
 
     runPausePhase();
