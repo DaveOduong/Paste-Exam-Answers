@@ -200,37 +200,35 @@ button.action-btn.secondary:hover {
     grid-template-rows: repeat(10, minmax(0, 1fr));
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-    gap: clamp(2px, 0.35vw, 6px);
+    gap: clamp(3px, 0.5vw, 8px);
     width: 100%;
     overflow: visible;
 }
 
-/* Plain inline text — number and answer together on one line */
+/* Number on TOP, answer below */
 .tile {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: clamp(2px, 0.3vw, 5px);
     padding: 0;
     text-align: center;
     min-width: 0;
-    white-space: nowrap;
 }
 
 .num {
-    font-size: clamp(0.75rem, 1.4vw, 1.5rem);
+    font-size: clamp(0.7rem, 1.3vw, 1.35rem);
     color: var(--sub-muted);
     font-weight: 900;
     line-height: 1.1;
     letter-spacing: 0;
-    flex-shrink: 0;
+    margin-bottom: 1px;
 }
 
 .ans {
-    font-size: clamp(0.85rem, 1.7vw, 1.85rem);
+    font-size: clamp(1rem, 2vw, 2.2rem);
     font-weight: 900;
-    line-height: 1.1;
+    line-height: 1.05;
     color: var(--text);
     word-break: break-word;
     overflow-wrap: anywhere;
@@ -250,10 +248,10 @@ button.action-btn.secondary:hover {
         gap: 2px;
     }
     .num {
-        font-size: clamp(0.62rem, 2vw, 1.1rem);
+        font-size: clamp(0.6rem, 1.9vw, 1.05rem);
     }
     .ans {
-        font-size: clamp(0.7rem, 2.3vw, 1.35rem);
+        font-size: clamp(0.85rem, 2.6vw, 1.6rem);
     }
 }
 
@@ -262,10 +260,10 @@ button.action-btn.secondary:hover {
         gap: 1.5px;
     }
     .num {
-        font-size: clamp(0.52rem, 2.2vw, 0.85rem);
+        font-size: clamp(0.5rem, 2vw, 0.8rem);
     }
     .ans {
-        font-size: clamp(0.6rem, 2.5vw, 1rem);
+        font-size: clamp(0.7rem, 2.8vw, 1.15rem);
     }
 }
 </style>
@@ -331,7 +329,10 @@ function buildGrid(matrixData, targetGridId, wrapperId) {
     matrixData.forEach(([num, ans]) => {
         const tile = document.createElement("div");
         tile.className = "tile";
-        tile.innerHTML = `<span class="num">${num}.</span><span class="ans">${ans}</span>`;
+        tile.innerHTML = `
+            <span class="num">${num}.</span>
+            <span class="ans">${ans}</span>
+        `;
         grid.appendChild(tile);
     });
 }
