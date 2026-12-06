@@ -177,8 +177,7 @@ html, body {
 
 .control-panel,
 .top-bar,
-.table-wrapper,
-.text-responses {
+.table-wrapper {
     width: 100%;
     background: var(--panel);
     border-radius: 26px;
@@ -358,12 +357,10 @@ button.action-btn.secondary:hover {
     opacity: 1;
 }
 
-.table-wrapper,
-.text-responses {
+.table-wrapper {
     display: none;
 }
 
-/* Edge-to-edge oversized responsive grid */
 /* 10 tiles per row: answers 1-10 on row 1, 11-20 on row 2, and so on */
 .matrix-grid {
     display: grid;
@@ -412,7 +409,7 @@ button.action-btn.secondary:hover {
     overflow-wrap: anywhere;
 }
 
-/* Keep tens grouped when the screen gets too narrow for 10 across */
+/* Keep readable when the screen is too narrow for 10 across */
 @media (max-width: 900px) {
     .matrix-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -449,31 +446,11 @@ h2 {
     font-size: clamp(1.1rem, 1.7vw, 1.7rem);
     font-weight: 900;
 }
-
-.text-responses ol {
-    padding-left: clamp(24px, 3.5vw, 42px);
-    margin: 0;
-    font-size: clamp(1rem, 1.5vw, 1.5rem);
-}
-
-.text-responses li {
-    margin-bottom: 26px;
-    color: var(--body-text);
-    line-height: 1.55;
-    white-space: pre-line;
-}
-
-.text-responses strong {
-    color: var(--text);
-    display: block;
-    margin-bottom: 8px;
-    font-size: clamp(1.1rem, 1.7vw, 1.7rem);
-}
 </style>
 </head>
 <body class="theme-dark">
 
-<!-- HOME VIEW (INPUTS) -->
+<!-- HOME VIEW (INPUT) -->
 <div id="homeView" class="view-section">
     <div class="control-panel">
         <h2>Paste Exam Answers</h2>
@@ -481,21 +458,6 @@ h2 {
         <div class="input-group">
             <label for="inputA">Section A: Multiple Choice</label>
             <textarea id="inputA" placeholder="Paste values (e.g., A B C D or 1.A 2.B)..."></textarea>
-        </div>
-
-        <div class="input-group">
-            <label for="inputB">Section B: True or False</label>
-            <textarea id="inputB" placeholder="Paste T/F values..."></textarea>
-        </div>
-
-        <div class="input-group">
-            <label for="inputC">Section C: Matching</label>
-            <textarea id="inputC" placeholder="Paste matching values..."></textarea>
-        </div>
-
-        <div class="input-group">
-            <label for="inputD">Section D: Short Answers (Separate items with a blank line; line 1 = question, line 2+ = answer)</label>
-            <textarea id="inputD" rows="5" placeholder="What is the question?&#10;Your answer goes right below it.&#10;&#10;Second question?&#10;Second answer."></textarea>
         </div>
 
         <div class="btn-row">
@@ -541,21 +503,6 @@ h2 {
         <h2>Section A: Multiple Choice</h2>
         <div class="matrix-grid" id="gridA"></div>
     </div>
-
-    <div class="table-wrapper" id="wrapB">
-        <h2>Section B: True or False</h2>
-        <div class="matrix-grid" id="gridB"></div>
-    </div>
-
-    <div class="table-wrapper" id="wrapC">
-        <h2>Section C: Matching</h2>
-        <div class="matrix-grid" id="gridC"></div>
-    </div>
-
-    <div class="text-responses" id="wrapD">
-        <h2>Section D: Short Answers</h2>
-        <ol id="listD"></ol>
-    </div>
 </div>
 
 <script>
@@ -599,44 +546,8 @@ function buildGrid(matrixData, targetGridId, wrapperId) {
     });
 }
 
-function buildShortAnswers(rawText) {
-    const list = document.getElementById("listD");
-    const wrapper = document.getElementById("wrapD");
-    list.innerHTML = "";
-
-    const trimmed = rawText.trim();
-    if (!trimmed) {
-        wrapper.style.display = "none";
-        return;
-    }
-
-    wrapper.style.display = "block";
-    const blocks = trimmed.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
-
-    blocks.forEach(block => {
-        const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
-        const li = document.createElement("li");
-
-        if (lines.length > 1) {
-            const question = lines[0].replace(/^\d+[\.\)]\s*/, "");
-            const answer = lines.slice(1).join("\n");
-            const strong = document.createElement("strong");
-            strong.textContent = question;
-            li.appendChild(strong);
-            li.appendChild(document.createTextNode(answer));
-        } else {
-            li.textContent = lines[0].replace(/^\d+[\.\)]\s*/, "");
-        }
-
-        list.appendChild(li);
-    });
-}
-
 function renderAll() {
     buildGrid(parseTokens(document.getElementById("inputA").value), "gridA", "wrapA");
-    buildGrid(parseTokens(document.getElementById("inputB").value), "gridB", "wrapB");
-    buildGrid(parseTokens(document.getElementById("inputC").value), "gridC", "wrapC");
-    buildShortAnswers(document.getElementById("inputD").value);
 }
 
 function clearTimers() {
@@ -657,7 +568,6 @@ function stopAutoScroll(finalLabel = "Off") {
     status.textContent = finalLabel;
 }
 
-// Phase 1: Pause and count down before scrolling
 function runPausePhase() {
     if (!autoScrollActive) return;
     clearTimers();
@@ -680,7 +590,6 @@ function runPausePhase() {
     }, 1000);
 }
 
-// Phase 2: Scroll smoothly for the set duration, then loop back to pause
 function runScrollPhase() {
     if (!autoScrollActive) return;
     clearTimers();
@@ -726,7 +635,6 @@ function runScrollPhase() {
     }, 1000);
 }
 
-// Phase 3: Pause briefly at the bottom so the last answers are readable, then return to top and restart
 function runBottomReturnPhase() {
     if (!autoScrollActive) return;
     clearTimers();
@@ -745,7 +653,6 @@ function runBottomReturnPhase() {
             clearTimers();
             window.scrollTo({ top: 0, behavior: "smooth" });
 
-            // Wait briefly for smooth return to top before resuming the pause-scroll cycle
             setTimeout(() => {
                 if (autoScrollActive) {
                     runPausePhase();
@@ -774,7 +681,6 @@ function toggleAutoScroll() {
     }
 }
 
-// Stop loop immediately if user manually scrolls or touches the screen
 ["wheel", "touchstart"].forEach(evt => {
     window.addEventListener(evt, () => {
         if (autoScrollActive) stopAutoScroll("Off");
@@ -804,9 +710,7 @@ function setTheme(themeName) {
 }
 
 function clearAll() {
-    ["inputA", "inputB", "inputC", "inputD"].forEach(id => {
-        document.getElementById(id).value = "";
-    });
+    document.getElementById("inputA").value = "";
     renderAll();
 }
 </script>
