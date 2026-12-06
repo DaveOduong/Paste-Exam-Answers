@@ -221,30 +221,32 @@ button.action-btn.secondary:hover {
     width: 100%;
 }
 
-/* Number on TOP, answer below */
+/* Number to the LEFT of the answer, side by side on one line */
 .tile {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
-    padding: 0;
+    gap: clamp(3px, 0.5vw, 10px);
+    padding: 0 clamp(2px, 0.4vw, 8px);
     text-align: center;
     min-width: 0;
     min-height: 0;
 }
 
-/* Width-based sizing capped by screen height so the number can never be clipped */
+/* Number on the left */
 .num {
-    font-size: clamp(0.72rem, min(1.5vw, 1.9vh), 1.7rem);
+    font-size: clamp(0.75rem, min(1.6vw, 2vh), 1.8rem);
     color: var(--sub-muted);
     font-weight: 900;
     line-height: 1;
-    margin-bottom: clamp(1px, 0.4vh, 8px);
     letter-spacing: 0;
+    flex-shrink: 0;
 }
 
+/* Answer on the right, visually dominant */
 .ans {
-    font-size: clamp(1.1rem, min(2.6vw, 5vh), 3.4rem);
+    font-size: clamp(1.2rem, min(2.8vw, 5.5vh), 4rem);
     font-weight: 900;
     line-height: 1;
     color: var(--text);
@@ -263,19 +265,23 @@ button.action-btn.secondary:hover {
         border-radius: 6px;
     }
     .num {
-        font-size: clamp(0.62rem, min(2vw, 1.9vh), 1.2rem);
+        font-size: clamp(0.65rem, min(2.1vw, 2vh), 1.3rem);
     }
     .ans {
-        font-size: clamp(0.95rem, min(3.4vw, 5vh), 2.2rem);
+        font-size: clamp(1rem, min(3.6vw, 5.4vh), 2.6rem);
     }
 }
 
 @media (max-width: 480px) {
+    .tile {
+        gap: 2px;
+        padding: 0 2px;
+    }
     .num {
-        font-size: clamp(0.55rem, min(2.4vw, 1.8vh), 1rem);
+        font-size: clamp(0.58rem, min(2.4vw, 1.9vh), 1rem);
     }
     .ans {
-        font-size: clamp(0.85rem, min(4vw, 4.8vh), 1.8rem);
+        font-size: clamp(0.9rem, min(4.2vw, 5.2vh), 2rem);
     }
 }
 </style>
