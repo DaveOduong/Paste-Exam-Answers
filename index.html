@@ -14,10 +14,11 @@
     --border: #333333;
     --card-border: #4a4a4a;
     --text: #ffffff;
-    --muted: #aaaaaa;
-    --sub-muted: #888888;
+    --muted: #b0b0b0;
+    --sub-muted: #8a8a8a;
     --accent: #ffffff;
     --accent-text: #000000;
+    --row-line: rgba(255, 255, 255, 0.06);
 }
 
 body.theme-light {
@@ -28,10 +29,11 @@ body.theme-light {
     --border: #b8c2cc;
     --card-border: #8d99ae;
     --text: #0a0a0a;
-    --muted: #333333;
-    --sub-muted: #555555;
+    --muted: #4a4a4a;
+    --sub-muted: #666666;
     --accent: #0a0a0a;
     --accent-text: #ffffff;
+    --row-line: rgba(0, 0, 0, 0.08);
 }
 
 * {
@@ -89,6 +91,25 @@ html, body {
     gap: 8px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
     flex-shrink: 0;
+}
+
+.top-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.count-badge {
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 2px solid var(--card-border);
+    background: var(--card);
+    white-space: nowrap;
 }
 
 .theme-bar {
@@ -179,6 +200,11 @@ button.action-btn:hover {
     opacity: 0.88;
 }
 
+button.action-btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
 button.action-btn.secondary {
     background: var(--card);
     color: var(--text);
@@ -217,41 +243,63 @@ button.action-btn.secondary:hover {
     grid-template-rows: repeat(10, minmax(0, 1fr));
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-    gap: clamp(2px, 0.4vh, 8px);
+    gap: 0;
     width: 100%;
 }
 
-/* Number to the LEFT of the answer, side by side on one line */
+/* Number to the LEFT (fixed width, right aligned) so 1. and 10. align perfectly */
 .tile {
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: minmax(2.6ch, auto) 1fr;
     align-items: center;
-    justify-content: center;
-    gap: clamp(3px, 0.5vw, 10px);
-    padding: 0 clamp(2px, 0.4vw, 8px);
-    text-align: center;
+    column-gap: clamp(6px, 0.9vw, 16px);
+    padding: 0 clamp(4px, 0.8vw, 14px);
     min-width: 0;
     min-height: 0;
+    border-bottom: 1px solid var(--row-line);
+    transition: background 0.15s ease;
 }
 
-/* Number on the left */
+.tile:hover {
+    background: var(--card-hover);
+}
+
+/* Number: right-aligned, tabular so digits stack cleanly */
 .num {
-    font-size: clamp(0.75rem, min(1.6vw, 2vh), 1.8rem);
+    font-size: clamp(0.72rem, min(1.4vw, 1.9vh), 1.6rem);
     color: var(--sub-muted);
-    font-weight: 900;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
     line-height: 1;
     letter-spacing: 0;
-    flex-shrink: 0;
+    white-space: nowrap;
 }
 
-/* Answer on the right, visually dominant */
+/* Answer: left-aligned, bold, dominant */
 .ans {
-    font-size: clamp(1.2rem, min(2.8vw, 5.5vh), 4rem);
+    font-size: clamp(1.2rem, min(2.8vw, 5.5vh), 3.8rem);
     font-weight: 900;
     line-height: 1;
     color: var(--text);
+    text-align: left;
+    letter-spacing: -0.01em;
     word-break: break-word;
     overflow-wrap: anywhere;
+}
+
+/* Empty state message */
+.empty-state {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--muted);
+    font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+    font-weight: 700;
+    padding: 24px;
+    line-height: 1.5;
 }
 
 @media (max-width: 900px) {
@@ -264,8 +312,12 @@ button.action-btn.secondary:hover {
         font-size: 0.65rem;
         border-radius: 6px;
     }
+    .count-badge {
+        font-size: 0.6rem;
+        padding: 5px 8px;
+    }
     .num {
-        font-size: clamp(0.65rem, min(2.1vw, 2vh), 1.3rem);
+        font-size: clamp(0.62rem, min(2vw, 1.9vh), 1.2rem);
     }
     .ans {
         font-size: clamp(1rem, min(3.6vw, 5.4vh), 2.6rem);
@@ -274,14 +326,14 @@ button.action-btn.secondary:hover {
 
 @media (max-width: 480px) {
     .tile {
-        gap: 2px;
-        padding: 0 2px;
+        column-gap: 3px;
+        padding: 0 3px;
     }
     .num {
-        font-size: clamp(0.58rem, min(2.4vw, 1.9vh), 1rem);
+        font-size: clamp(0.55rem, min(2.4vw, 1.8vh), 0.95rem);
     }
     .ans {
-        font-size: clamp(0.9rem, min(4.2vw, 5.2vh), 2rem);
+        font-size: clamp(0.9rem, min(4.2vw, 5.2vh), 1.9rem);
     }
 }
 </style>
@@ -292,7 +344,7 @@ button.action-btn.secondary:hover {
 <div id="homeView" class="view-section">
     <div class="control-panel">
         <div class="input-group">
-            <textarea id="inputA" placeholder="Paste answers here (e.g. A B C D or 1.A 2.B)..."></textarea>
+            <textarea id="inputA" placeholder="Paste answers here — any format works: A B C D, or 1.A 2.B 3.C, or one per line."></textarea>
         </div>
 
         <div class="btn-row">
@@ -305,7 +357,10 @@ button.action-btn.secondary:hover {
 <!-- ANSWERS VIEW -->
 <div id="answersView" class="view-section hidden">
     <div class="top-bar">
-        <button class="action-btn secondary" onclick="goHome()">&larr; Home</button>
+        <div class="top-bar-actions">
+            <button class="action-btn secondary" onclick="goHome()">&larr; Home</button>
+            <span class="count-badge" id="countBadge">0 answers</span>
+        </div>
 
         <div class="theme-bar" id="themeBar">
             <button class="theme-btn active" data-theme="theme-dark" onclick="setTheme('theme-dark')">Dark</button>
@@ -335,14 +390,24 @@ function parseTokens(rawText) {
 function buildGrid(matrixData, targetGridId, wrapperId) {
     const grid = document.getElementById(targetGridId);
     const wrapper = document.getElementById(wrapperId);
+    const badge = document.getElementById("countBadge");
     grid.innerHTML = "";
 
+    badge.textContent = matrixData.length === 1
+        ? "1 answer"
+        : `${matrixData.length} answers`;
+
     if (matrixData.length === 0) {
-        wrapper.style.display = "none";
+        wrapper.style.display = "block";
+        grid.innerHTML = `<div class="empty-state">No answers yet.<br>Go back and paste some answers to view them here.</div>`;
+        grid.style.display = "flex";
+        grid.style.flexDirection = "column";
         return;
     }
 
     wrapper.style.display = "block";
+    grid.style.display = "";
+    grid.style.flexDirection = "";
 
     matrixData.forEach(([num, ans]) => {
         const tile = document.createElement("div");
