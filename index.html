@@ -18,7 +18,6 @@
     --sub-muted: #888888;
     --accent: #ffffff;
     --accent-text: #000000;
-    --body-text: #eeeeee;
 }
 
 body.theme-light {
@@ -33,112 +32,6 @@ body.theme-light {
     --sub-muted: #555555;
     --accent: #0a0a0a;
     --accent-text: #ffffff;
-    --body-text: #111111;
-}
-
-body.theme-red {
-    --bg: #140505;
-    --panel: #1f0808;
-    --card: #2e0d0d;
-    --card-hover: #421313;
-    --border: #7a2222;
-    --card-border: #a32e2e;
-    --text: #ffe5e5;
-    --muted: #ff9999;
-    --sub-muted: #e06666;
-    --accent: #ff4d4d;
-    --accent-text: #140505;
-    --body-text: #ffcccc;
-}
-
-body.theme-orange {
-    --bg: #140b03;
-    --panel: #211205;
-    --card: #331c08;
-    --card-hover: #4a280b;
-    --border: #8a4c14;
-    --card-border: #b8651b;
-    --text: #fff0e0;
-    --muted: #ffba75;
-    --sub-muted: #e68a39;
-    --accent: #ff8c1a;
-    --accent-text: #140b03;
-    --body-text: #ffe0c2;
-}
-
-body.theme-yellow {
-    --bg: #141203;
-    --panel: #211e05;
-    --card: #332e08;
-    --card-hover: #4a420b;
-    --border: #8a7b14;
-    --card-border: #b8a31b;
-    --text: #fffce0;
-    --muted: #ffea75;
-    --sub-muted: #d9be36;
-    --accent: #ffd60a;
-    --accent-text: #141203;
-    --body-text: #fff8c2;
-}
-
-body.theme-green {
-    --bg: #041408;
-    --panel: #07210d;
-    --card: #0c3315;
-    --card-hover: #124a1f;
-    --border: #228a3a;
-    --card-border: #2eb84d;
-    --text: #e5ffeb;
-    --muted: #85ffa3;
-    --sub-muted: #4dd96e;
-    --accent: #2ecc71;
-    --accent-text: #041408;
-    --body-text: #c2ffd0;
-}
-
-body.theme-blue {
-    --bg: #040d17;
-    --panel: #071729;
-    --card: #0c2542;
-    --card-hover: #123661;
-    --border: #2468b8;
-    --card-border: #3088f0;
-    --text: #e5f2ff;
-    --muted: #85c0ff;
-    --sub-muted: #5299e6;
-    --accent: #3399ff;
-    --accent-text: #040d17;
-    --body-text: #cce5ff;
-}
-
-body.theme-indigo {
-    --bg: #0a0517;
-    --panel: #120929;
-    --card: #1d0f42;
-    --card-hover: #2b1661;
-    --border: #522bb8;
-    --card-border: #6d3af0;
-    --text: #efe5ff;
-    --muted: #b894ff;
-    --sub-muted: #8c66e6;
-    --accent: #7b4dff;
-    --accent-text: #ffffff;
-    --body-text: #dfd1ff;
-}
-
-body.theme-violet {
-    --bg: #140517;
-    --panel: #210926;
-    --card: #330e3b;
-    --card-hover: #4a1557;
-    --border: #8a27a3;
-    --card-border: #b835d9;
-    --text: #fce5ff;
-    --muted: #f294ff;
-    --sub-muted: #d166e0;
-    --accent: #d946ef;
-    --accent-text: #140517;
-    --body-text: #f7ccff;
 }
 
 * {
@@ -183,80 +76,36 @@ html, body {
     padding: clamp(8px, 1.2vw, 14px);
 }
 
-/* Compact banner */
 .top-bar {
     position: sticky;
     top: 4px;
     z-index: 100;
-    padding: 5px 8px;
+    padding: 6px 10px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 8px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-}
-
-.scroll-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px;
-    background: var(--card);
-    border: 2px solid var(--card-border);
-    border-radius: 8px;
-    padding: 3px 5px;
-}
-
-.scroll-controls label {
-    font-size: 0.6rem;
-    letter-spacing: 0.3px;
-    margin: 0;
-    color: var(--text);
-    font-weight: 800;
-}
-
-.scroll-input {
-    width: 38px;
-    background: var(--panel);
-    border: 2px solid var(--card-border);
-    border-radius: 6px;
-    color: var(--text);
-    padding: 2px 1px;
-    font-size: 0.66rem;
-    font-weight: 900;
-    text-align: center;
-    outline: none;
-}
-
-.scroll-input:focus {
-    border-color: var(--accent);
-}
-
-.scroll-status {
-    font-size: 0.62rem;
-    font-weight: 800;
-    color: var(--muted);
-    min-width: 78px;
 }
 
 .theme-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 3px;
+    gap: 6px;
 }
 
 .theme-btn {
-    padding: 4px 5px;
-    font-size: 0.56rem;
-    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 0.72rem;
+    border-radius: 7px;
     border: 2px solid var(--card-border);
     background: var(--card);
     color: var(--text);
     cursor: pointer;
     font-weight: 900;
-    letter-spacing: 0.2px;
+    letter-spacing: 0.3px;
     text-transform: uppercase;
     transition: transform 0.15s ease, border-color 0.15s ease;
 }
@@ -270,15 +119,6 @@ html, body {
     background: var(--accent);
     color: var(--accent-text);
     border-color: var(--accent);
-}
-
-.swatch {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    margin-right: 2px;
-    vertical-align: middle;
 }
 
 .control-panel {
@@ -324,9 +164,9 @@ button.action-btn {
     color: var(--accent-text);
     border: 2px solid var(--accent);
     border-radius: 8px;
-    padding: 6px 12px;
+    padding: 7px 14px;
     font-weight: 900;
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.6px;
     cursor: pointer;
@@ -359,12 +199,12 @@ button.action-btn.secondary:hover {
     grid-template-rows: repeat(10, minmax(0, auto));
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-    gap: clamp(2px, 0.3vw, 6px);
+    gap: clamp(3px, 0.4vw, 7px);
     width: 100%;
     overflow: visible;
 }
 
-/* No boxes — just plain placed text */
+/* Plain text placement — no boxes */
 .tile {
     display: flex;
     flex-direction: column;
@@ -377,17 +217,18 @@ button.action-btn.secondary:hover {
 
 .num {
     display: block;
-    font-size: clamp(0.42rem, 0.65vw, 0.62rem);
+    font-size: clamp(0.48rem, 0.75vw, 0.7rem);
     color: var(--sub-muted);
     font-weight: 900;
     line-height: 1;
-    margin-bottom: 1px;
+    margin-bottom: 2px;
     letter-spacing: 0.2px;
 }
 
+/* Increased answer font size */
 .ans {
     display: block;
-    font-size: clamp(0.62rem, 1.3vw, 1.35rem);
+    font-size: clamp(0.9rem, 1.9vw, 2rem);
     font-weight: 900;
     line-height: 1.05;
     color: var(--text);
@@ -397,29 +238,13 @@ button.action-btn.secondary:hover {
 
 @media (max-width: 900px) {
     .top-bar {
-        padding: 4px 6px;
-        gap: 4px;
-    }
-    .scroll-controls {
-        gap: 3px;
-        padding: 2px 3px;
-    }
-    .scroll-controls label {
-        font-size: 0.52rem;
-    }
-    .scroll-input {
-        width: 32px;
-        font-size: 0.58rem;
+        padding: 5px 8px;
+        gap: 5px;
     }
     .theme-btn {
-        padding: 3px 4px;
-        font-size: 0.5rem;
-        border-radius: 5px;
-    }
-    .swatch {
-        width: 5px;
-        height: 5px;
-        margin-right: 1px;
+        padding: 5px 8px;
+        font-size: 0.62rem;
+        border-radius: 6px;
     }
     .matrix-grid {
         gap: 2px;
@@ -428,10 +253,10 @@ button.action-btn.secondary:hover {
         padding: 0 1px;
     }
     .ans {
-        font-size: clamp(0.56rem, 2vw, 1rem);
+        font-size: clamp(0.8rem, 2.6vw, 1.5rem);
     }
     .num {
-        font-size: clamp(0.38rem, 1vw, 0.55rem);
+        font-size: clamp(0.42rem, 1.1vw, 0.6rem);
     }
 }
 
@@ -443,10 +268,10 @@ button.action-btn.secondary:hover {
         padding: 0;
     }
     .ans {
-        font-size: clamp(0.5rem, 2.3vw, 0.85rem);
+        font-size: clamp(0.7rem, 3vw, 1.2rem);
     }
     .num {
-        font-size: clamp(0.34rem, 1.2vw, 0.48rem);
+        font-size: clamp(0.38rem, 1.3vw, 0.52rem);
     }
 }
 </style>
@@ -472,30 +297,9 @@ button.action-btn.secondary:hover {
     <div class="top-bar">
         <button class="action-btn secondary" onclick="goHome()">&larr; Home</button>
 
-        <div class="scroll-controls">
-            <label for="scrollRunSec">Scroll(s):</label>
-            <input type="number" id="scrollRunSec" class="scroll-input" value="3" min="1" max="60" step="1">
-            
-            <label for="scrollPauseSec">Pause(s):</label>
-            <input type="number" id="scrollPauseSec" class="scroll-input" value="5" min="1" max="120" step="1">
-            
-            <label for="scrollSpeed">Speed:</label>
-            <input type="number" id="scrollSpeed" class="scroll-input" value="2" min="1" max="15" step="1">
-            
-            <button class="action-btn" id="scrollToggleBtn" onclick="toggleAutoScroll()">Start</button>
-            <span class="scroll-status" id="scrollStatus">Off</span>
-        </div>
-
         <div class="theme-bar" id="themeBar">
             <button class="theme-btn active" data-theme="theme-dark" onclick="setTheme('theme-dark')">Dark</button>
             <button class="theme-btn" data-theme="theme-light" onclick="setTheme('theme-light')">Light</button>
-            <button class="theme-btn" data-theme="theme-red" onclick="setTheme('theme-red')"><span class="swatch" style="background:#ff4d4d"></span>R</button>
-            <button class="theme-btn" data-theme="theme-orange" onclick="setTheme('theme-orange')"><span class="swatch" style="background:#ff8c1a"></span>O</button>
-            <button class="theme-btn" data-theme="theme-yellow" onclick="setTheme('theme-yellow')"><span class="swatch" style="background:#ffd60a"></span>Y</button>
-            <button class="theme-btn" data-theme="theme-green" onclick="setTheme('theme-green')"><span class="swatch" style="background:#2ecc71"></span>G</button>
-            <button class="theme-btn" data-theme="theme-blue" onclick="setTheme('theme-blue')"><span class="swatch" style="background:#3399ff"></span>B</button>
-            <button class="theme-btn" data-theme="theme-indigo" onclick="setTheme('theme-indigo')"><span class="swatch" style="background:#7b4dff"></span>I</button>
-            <button class="theme-btn" data-theme="theme-violet" onclick="setTheme('theme-violet')"><span class="swatch" style="background:#d946ef"></span>V</button>
         </div>
     </div>
 
@@ -505,10 +309,6 @@ button.action-btn.secondary:hover {
 </div>
 
 <script>
-let autoScrollActive = false;
-let phaseTimer = null;
-let scrollAnimationId = null;
-
 function parseTokens(rawText) {
     const trimmed = rawText.trim();
     if (!trimmed) return [];
@@ -549,153 +349,14 @@ function renderAll() {
     buildGrid(parseTokens(document.getElementById("inputA").value), "gridA", "wrapA");
 }
 
-function clearTimers() {
-    clearInterval(phaseTimer);
-    cancelAnimationFrame(scrollAnimationId);
-    phaseTimer = null;
-    scrollAnimationId = null;
-}
-
-function stopAutoScroll(finalLabel = "Off") {
-    autoScrollActive = false;
-    clearTimers();
-
-    const btn = document.getElementById("scrollToggleBtn");
-    const status = document.getElementById("scrollStatus");
-    btn.textContent = "Start";
-    btn.classList.remove("secondary");
-    status.textContent = finalLabel;
-}
-
-function runPausePhase() {
-    if (!autoScrollActive) return;
-    clearTimers();
-
-    const status = document.getElementById("scrollStatus");
-    let remaining = Math.max(1, parseInt(document.getElementById("scrollPauseSec").value, 10) || 5);
-    status.textContent = `Paused (${remaining}s)`;
-
-    phaseTimer = setInterval(() => {
-        if (!autoScrollActive) return;
-        remaining -= 1;
-
-        if (remaining > 0) {
-            status.textContent = `Paused (${remaining}s)`;
-        } else {
-            clearInterval(phaseTimer);
-            phaseTimer = null;
-            runScrollPhase();
-        }
-    }, 1000);
-}
-
-function runScrollPhase() {
-    if (!autoScrollActive) return;
-    clearTimers();
-
-    const status = document.getElementById("scrollStatus");
-    let remaining = Math.max(1, parseInt(document.getElementById("scrollRunSec").value, 10) || 3);
-    status.textContent = `Scrolling (${remaining}s)`;
-
-    function step() {
-        if (!autoScrollActive) return;
-
-        const speed = Math.max(0.5, parseFloat(document.getElementById("scrollSpeed").value) || 2);
-        const canScrollDown = document.documentElement.scrollHeight > window.innerHeight + 2;
-        const atBottom = Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight;
-
-        if (!canScrollDown) {
-            stopAutoScroll("Fits Screen");
-            return;
-        }
-
-        if (atBottom) {
-            clearTimers();
-            runBottomReturnPhase();
-            return;
-        }
-
-        window.scrollBy(0, speed * 0.6);
-        scrollAnimationId = requestAnimationFrame(step);
-    }
-
-    scrollAnimationId = requestAnimationFrame(step);
-
-    phaseTimer = setInterval(() => {
-        if (!autoScrollActive) return;
-        remaining -= 1;
-
-        if (remaining > 0) {
-            status.textContent = `Scrolling (${remaining}s)`;
-        } else {
-            clearTimers();
-            runPausePhase();
-        }
-    }, 1000);
-}
-
-function runBottomReturnPhase() {
-    if (!autoScrollActive) return;
-    clearTimers();
-
-    const status = document.getElementById("scrollStatus");
-    let remaining = Math.max(1, parseInt(document.getElementById("scrollPauseSec").value, 10) || 5);
-    status.textContent = `Bottom (${remaining}s)`;
-
-    phaseTimer = setInterval(() => {
-        if (!autoScrollActive) return;
-        remaining -= 1;
-
-        if (remaining > 0) {
-            status.textContent = `Bottom (${remaining}s)`;
-        } else {
-            clearTimers();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-
-            setTimeout(() => {
-                if (autoScrollActive) {
-                    runPausePhase();
-                }
-            }, 650);
-        }
-    }, 1000);
-}
-
-function startAutoScroll() {
-    stopAutoScroll();
-    autoScrollActive = true;
-
-    const btn = document.getElementById("scrollToggleBtn");
-    btn.textContent = "Stop";
-    btn.classList.add("secondary");
-
-    runPausePhase();
-}
-
-function toggleAutoScroll() {
-    if (autoScrollActive) {
-        stopAutoScroll("Off");
-    } else {
-        startAutoScroll();
-    }
-}
-
-["wheel", "touchstart"].forEach(evt => {
-    window.addEventListener(evt, () => {
-        if (autoScrollActive) stopAutoScroll("Off");
-    }, { passive: true });
-});
-
 function openAnswersView() {
     renderAll();
     document.getElementById("homeView").classList.add("hidden");
     document.getElementById("answersView").classList.remove("hidden");
     window.scrollTo(0, 0);
-    startAutoScroll();
 }
 
 function goHome() {
-    stopAutoScroll("Off");
     document.getElementById("answersView").classList.add("hidden");
     document.getElementById("homeView").classList.remove("hidden");
     window.scrollTo(0, 0);
